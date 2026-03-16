@@ -1,0 +1,41 @@
+package stepDefinitions;
+
+import java.io.File;
+import java.io.IOException;
+import java.sql.Driver;
+
+import org.allurefw.allure1.AllureUtils;
+import org.apache.commons.io.FileUtils;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+
+import io.cucumber.java.After;
+import io.cucumber.java.AfterStep;
+import io.cucumber.java.Before;
+import io.cucumber.java.Scenario;
+import utils.TestContextSetup;
+
+public class Hooks {
+TestContextSetup testContextSetup;
+	
+
+	
+	private WebDriver driver;
+
+    public Hooks(TestContextSetup testContextSetup) {
+        this.driver = testContextSetup.driver; // your WebDriver instance
+    }
+
+    @After
+    public void tearDown(Scenario scenario) {
+        if (scenario.isFailed()) {
+            // Attach screenshot
+            AllureUtils.attachScreenshot(scenario.getName(), driver);
+        }
+        if (driver != null) {
+            driver.quit(); // close browser
+        }
+    }
+	
+}

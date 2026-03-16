@@ -1,0 +1,23 @@
+package utils;
+
+public class DriverFactory {
+
+	
+	  private static ThreadLocal<WebDriver> driver = new ThreadLocal<>();
+
+	    public static WebDriver getDriver() {
+	        return driver.get();
+	    }
+
+	    public static void initDriver() {
+	        WebDriverManager.chromedriver().setup();
+	        driver.set(new ChromeDriver());
+	    }
+
+	    public static void quitDriver() {
+	        if (driver.get() != null) {
+	            driver.get().quit();
+	            driver.remove();
+	        }
+	    }
+}

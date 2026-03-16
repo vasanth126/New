@@ -1,0 +1,13 @@
+package feature;
+
+public class Snippet {
+	public static void main(String[] args) {
+		<dependency>
+		    <groupId>io.cucumber</groupId>
+		    <artifactId>cucumber-java</artifactId>
+		    <version>7.33.0</version>
+		    <scope>test</scope>
+		</dependency>
+	}
+}
+
